@@ -1,0 +1,39 @@
+{
+  "id": "/",
+  "name": "InwestorPro — Tracker ETF i Obligacji Skarbowych",
+  "short_name": "InwestorPro",
+  "description": "Osobisty tracker portfela inwestycyjnego dla funduszy ETF i polskich obligacji skarbowych (EDO, COI, TOS, ROR) z symulatorem wolności finansowej (FIRE).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0B0F17",
+  "background_color": "#0B0F17",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/pwa-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "categories": ["finance", "productivity", "utilities"]
+}

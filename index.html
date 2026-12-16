@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pl" translate="no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="google" content="notranslate" />
+    <title>InwestorPro — Tracker Portfela ETF i Obligacji Skarbowych</title>
+    <meta name="description" content="Osobisty tracker portfela inwestycyjnego dla funduszy ETF i polskich obligacji skarbowych (EDO, COI, TOS, ROR) z symulatorem wolności finansowej (FIRE), realnej siły nabywczej i inflacji." />
+    <meta name="keywords" content="obligacje skarbowe, EDO, COI, ETF, portfel inwestycyjny, FIRE, wolność finansowa, tracker inwestycji, kalkulator obligacji" />
+    <meta name="author" content="InwestorPro" />
+    <meta property="og:title" content="InwestorPro — Tracker Portfela ETF i Obligacji Skarbowych" />
+    <meta property="og:description" content="Osobisty tracker portfela inwestycyjnego dla funduszy ETF i polskich obligacji skarbowych (EDO, COI, TOS, ROR) z symulatorem wolności finansowej (FIRE)." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="InwestorPro" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="InwestorPro — Tracker Portfela ETF i Obligacji Skarbowych" />
+    <meta name="twitter:description" content="Osobisty tracker portfela inwestycyjnego dla funduszy ETF i polskich obligacji skarbowych z symulatorem wolności finansowej." />
+    <meta name="theme-color" content="#0B0F17" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="InwestorPro" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "InwestorPro",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "All",
+      "description": "Osobisty tracker portfela inwestycyjnego dla funduszy ETF i polskich obligacji skarbowych (EDO, COI, TOS, ROR) z symulatorem wolności finansowej (FIRE).",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "PLN"
+      }
+    }
+    </script>
+    <script>
+      // Gracefully ignore WebSocket HMR notices in AI Studio iFrame environment
+      window.addEventListener('error', function(event) {
+        if (event && (event.message?.includes('WebSocket') || event.filename?.includes('@vite/client'))) {
+          event.stopImmediatePropagation();
+        }
+      });
+      window.addEventListener('unhandledrejection', function(event) {
+        if (event && (event.reason?.message?.includes('WebSocket') || String(event.reason).includes('@vite/client'))) {
+          event.stopImmediatePropagation();
+        }
+      });
+    </script>
+  </head>
+  <body class="notranslate">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
