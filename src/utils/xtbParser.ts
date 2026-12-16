@@ -1,5 +1,6 @@
 import * as XLSX from 'xlsx';
 import { AccountType, Currency } from '../types/investment';
+import { categorizeInstrument, type XtbInstrumentCategory } from './xtbFees';
 
 export interface ParsedXtbRow {
   positionId?: string;
@@ -455,7 +456,7 @@ export function parseXtbRowsMatrix(rows: unknown[][], sheetName = 'Arkusz'): Xtb
           openTime,
           currency,
           accountType,
-          category: 'ETF',
+          category: categorizeInstrument(tickerInfo.ticker, instrumentName),
           comment: commentCol,
           isDateEstimated: false,
         };
@@ -587,7 +588,7 @@ export function parseXtbRowsMatrix(rows: unknown[][], sheetName = 'Arkusz'): Xtb
       openTime: dateInfo?.openTime || finalDate,
       currency,
       accountType,
-      category: 'ETF',
+      category: categorizeInstrument(tickerInfo.ticker, instrumentName, categoryCol),
       isDateEstimated: !dateInfo,
     });
   }

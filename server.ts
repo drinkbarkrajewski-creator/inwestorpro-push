@@ -4,6 +4,7 @@ import { GoogleGenAI, Type } from '@google/genai';
 import dotenv from 'dotenv';
 import path from 'path';
 import fs from 'fs';
+import { calculateXtbFees } from './src/utils/xtbFees';
 import {
   buildAppleMobileConfig,
   buildCapacitorMobileZip,
@@ -311,10 +312,12 @@ function enrichParsedETF(data: any) {
     }
   }
 
-  // Calculate XTB transaction fee info (0.50% currency conversion if foreign currency)
+  // Calculate XTB transaction fee info (2026 tariffs: xtb.com/pl)
+  // Broker commission: 0% up to 100 000 EUR monthly turnover, then 0.2% (min 10 EUR)
+  // FX conversion: 0.5% business days, 0.8% weekends & holidays (foreign currency only)
   const isForeignCurrency = currency === 'USD' || currency === 'EUR' || currency === 'GBP';
-  const fxMarkupPercent = isForeignCurrency ? 0.5 : 0.0;
-  const commissionPercent = 0.0; // XTB has 0% broker commission on ETFs up to 100k EUR/month
+  let commissionPercent = 0;
+  let fxMarkupPercent = 0;
 
   // Multi-position normalization and partial-fill merging
   const rawPositions: any[] = Array.isArray(data.positions) && data.positions.length > 0
@@ -405,6 +408,19 @@ function enrichParsedETF(data: any) {
     }
     return true;
   });
+
+  const referenceDate = finalPositions[0]?.date || new Date().toISOString().split('T')[0];
+  const feeBreakdown = calculateXtbFees(
+    finalPositions.map((p) => ({
+      quantity: p.quantity,
+      purchasePrice: p.purchasePrice,
+      currency: p.currency,
+      date: p.date,
+    })),
+    referenceDate
+  );
+  commissionPercent = feeBreakdown.brokerCommissionPercent;
+  fxMarkupPercent = feeBreakdown.fxFeePercent;
 
   // Calculate current prices dictionary for all tickers found
   const currentPricesMap: Record<string, number> = {};
