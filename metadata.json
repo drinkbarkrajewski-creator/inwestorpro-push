@@ -1,0 +1,6 @@
+{
+  "name": "InwestorPro — Tracker Portfela ETF i Obligacji Skarbowych",
+  "description": "Osobisty tracker portfela inwestycyjnego dla funduszy ETF i polskich obligacji skarbowych (EDO, COI, TOS, ROR) z symulatorem wolności finansowej (FIRE), realnej siły nabywczej i inflacji.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

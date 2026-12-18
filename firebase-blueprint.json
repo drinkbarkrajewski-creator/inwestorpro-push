@@ -1,0 +1,42 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "User profile information",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["userId", "email"]
+    },
+    "UserPortfolio": {
+      "title": "UserPortfolio",
+      "description": "User private portfolio document containing transactions, goals (including PPK), and settings",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "freeCashPLN": { "type": "number" },
+        "lastUpdated": { "type": "string" },
+        "clientUpdatedAtMs": { "type": "number" },
+        "clientSessionId": { "type": "string" },
+        "mutationSeq": { "type": "number" }
+      },
+      "required": ["userId"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "UserProfile",
+      "description": "User profile document"
+    },
+    "/users/{userId}/portfolio/{portfolioId}": {
+      "schema": "UserPortfolio",
+      "description": "User investment portfolio and transactions storage"
+    }
+  }
+}
